@@ -1,0 +1,13 @@
+question,keywords,answer
+Delivered orders after cleaning,how many delivered orders total count,"316,981"
+Net GMV by city since launch,net gmv city ranked revenue,"Bengaluru 32,123,771.74; Mumbai 29,164,027.49; Gurugram 17,017,372.66; Hyderabad 16,815,852.52 (Rs)"
+Night share of orders,share percent night orders,16.89%
+Average order value,average order value aov basket,Night Rs 475.08; day Rs 575.30
+On-time %,on time delivery late,Night 80.31%; day 66.58%
+Contribution margin per order,contribution margin per order profit loss,Night Rs -21.52; day Rs 97.17
+Worst city per night order,city worst most negative,Hyderabad (Rs -52.14)
+Night repeat rate,repeat rate retention,85.72%
+Refund rate,refund rate,Night 2.72%; day 1.81%
+Duplicate rows removed,duplicate rows removed,"3,702"
+Raw UTC rows,utc timestamps timezone,"102,224"
+Free delivery experiment,experiment free delivery control lift,Free 0.7467; control 0.6501; lift +14.9%
