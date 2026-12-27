@@ -1,0 +1,17 @@
+store_id,city,orders_per_night,break_even,profit_per_night,action
+SBEN01,Bengaluru,46.2,46.0,11.4,Keep
+SBEN03,Bengaluru,44.1,46.1,-100.8,Watch
+SBEN00,Bengaluru,44.9,47.1,-106.3,Watch
+SBEN02,Bengaluru,44.5,47.0,-122.4,Watch
+SMUM02,Mumbai,41.3,46.5,-259.6,Watch
+SMUM00,Mumbai,38.7,46.6,-389.9,Watch
+SMUM01,Mumbai,40.1,48.4,-392.7,Watch
+SMUM03,Mumbai,40.1,50.3,-465.4,Watch
+SHYD03,Hyderabad,23.2,45.4,-1124.9,Test closing
+SGUR02,Gurugram,23.4,46.6,-1147.1,Test closing
+SHYD01,Hyderabad,22.6,46.3,-1179.8,Test closing
+SGUR03,Gurugram,23.6,48.6,-1183.8,Test closing
+SHYD02,Hyderabad,22.1,46.2,-1196.8,Test closing
+SGUR00,Gurugram,22.7,47.5,-1203.9,Test closing
+SGUR01,Gurugram,23.9,50.2,-1204.2,Test closing
+SHYD00,Hyderabad,22.5,47.5,-1211.0,Test closing
