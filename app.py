@@ -23,7 +23,7 @@ for c,l in [('city','City'),('band','Hour band'),('grp','Experiment group'),('we
 if f.empty: st.warning('No orders for these filters.'); st.stop()
 rep=(f.groupby('customer_id').size()>=2).mean()
 for col,(l,v) in zip(st.columns(6),[('Orders',f'{len(f):,}'),('GMV',f'₹{f.gmv.sum()/1e7:.2f} Cr'),('AOV',f'₹{f.gmv.mean():.0f}'),('Margin/order',f'₹{f.cm.mean():.2f}'),('Repeat rate',f'{rep:.1%}'),('On-time',f'{f.ontime.mean():.1%}')]): col.metric(l,v)
-t1,t2,t3,t4,t5,t6=st.tabs(['📈 Trends','🧪 Experiment','⚖️ Break-even lab','🔁 Habit test','🔮 Forecast','💬 Ask the data'])
+t1,t2,t3,t4,t5,t6,t7=st.tabs(['📈 Trends','🧪 Experiment','⚖️ Break-even lab','🔁 Habit test','🔮 Forecast','💬 Ask the data','🏪 Store plan'])
 def summary(k): return f.groupby(k).agg(orders=('gmv','size'),gmv=('gmv','sum'),aov=('gmv','mean'),margin_per_order=('cm','mean'),on_time=('ontime','mean'),customers=('customer_id','nunique')).round(2)
 with t1:
     m=st.selectbox('Metric',['orders','gmv','aov','margin_per_order','on_time'],index=3)
@@ -60,3 +60,10 @@ with t6:
         st.chat_message('user').write(q)
         r=k.loc[score.idxmax()]
         st.chat_message('assistant').write(f'**{r.question}:** {r.answer}' if score.max() else 'I can only answer the 12 contest questions. Try "margin" or "on time".')
+with t7:
+    st.subheader('Which night stores should we keep?')
+    p=pd.read_csv('data/store_plan.csv')
+    for col,x in zip(st.columns(3),['Keep','Watch','Test closing']): col.metric(x,int((p.action==x).sum()))
+    st.bar_chart(p.set_index('store_id').profit_per_night)
+    st.dataframe(p,hide_index=True)
+    st.caption('Keep: covers its store cost. Watch: at least 75% of break-even orders. Test closing: below that. Based on all 8 post-launch weeks. Closing a store may lose or shift orders, so test before deciding.')
